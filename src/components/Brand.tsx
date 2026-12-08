@@ -1,12 +1,19 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/logo-doutor-dinheiro.png.asset.json";
+function Wordmark({ className }: { className: string }) {
+  return (
+    <span className={`inline-flex flex-col items-center text-center font-serif text-mist ${className}`}>
+      <span className="text-[1.65em] leading-none">Doutor</span>
+      <span className="leading-tight">do <em className="text-gold-light">Seu</em> Dinheiro</span>
+    </span>
+  );
+}
 
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-gold/15 bg-[#213832]">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
         <Link to="/" aria-label="Doutor do Seu Dinheiro">
-          <img src={logo.url} alt="Doutor do Seu Dinheiro" className="h-12 w-auto sm:h-14" />
+          <Wordmark className="text-lg sm:text-xl" />
         </Link>
         <a href="/#inscricao" className="btn-gold hidden sm:inline-flex !px-6 !py-3 text-sm">
           Quero minha vaga gratuita
@@ -19,7 +26,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="bg-forest-deep py-10 text-center text-sm text-mist/60">
-      <img src={logo.url} alt="Doutor do Seu Dinheiro" className="mx-auto mb-4 h-10 w-auto opacity-90" />
+      <div className="mb-4"><Wordmark className="text-base" /></div>
       © {new Date().getFullYear()} Doutor do Seu Dinheiro · Evandro Fernandes, CFP®
     </footer>
   );

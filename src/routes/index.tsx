@@ -8,9 +8,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Webinário gratuito · Doutor do Seu Dinheiro" },
-      { name: "description", content: "Evandro Fernandes, ex-bancário e CFP®, mostra ao vivo como transformar notícia, vencimento e “vou pensar” em captação. 10/12 às 20h." },
+      { name: "description", content: "Evandro Fernandes, ex-bancário e CFP®, mostra ao vivo como transformar notícia, vencimento e “vou pensar” em captação. 17/12 às 20h." },
       { property: "og:title", content: "Bancário, dezembro é a meta mais pesada do ano." },
-      { property: "og:description", content: "Webinário gratuito e ao vivo · 10 de dezembro · 20h" },
+      { property: "og:description", content: "Webinário gratuito e ao vivo · 17 de dezembro · 20h" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -46,7 +46,7 @@ function Index() {
         <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-20 md:pb-32 md:pt-28">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/70 px-4 py-2 text-xs font-semibold text-forest shadow-sm sm:text-sm">
-              <span className="live-dot" /> Webinário gratuito e ao vivo · 10 de dezembro · 20h
+              <span className="live-dot" /> Webinário gratuito e ao vivo · 17 de dezembro · 20h
             </span>
           </Reveal>
           <Reveal delay={120}>
@@ -65,7 +65,7 @@ function Index() {
           <Reveal delay={480}>
             <div className="mt-16 grid max-w-3xl grid-cols-1 border-t border-forest/15 sm:grid-cols-3">
               {[
-                { icon: CalendarDays, big: "10/12", small: "quinta-feira de dezembro" },
+                { icon: CalendarDays, big: "17/12", small: "quinta-feira de dezembro" },
                 { icon: Clock, big: "20h", small: "horário de Brasília" },
                 { icon: Radio, big: "Ao vivo", small: "e 100% gratuito" },
               ].map((s, i) => (

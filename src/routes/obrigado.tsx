@@ -10,7 +10,7 @@ export const Route = createFileRoute("/obrigado")({
   head: () => ({
     meta: [
       { title: "Falta só um passo! · Doutor do Seu Dinheiro" },
-      { name: "description", content: "Entre no grupo do WhatsApp para receber o link do webinário de 10/12, às 20h." },
+      { name: "description", content: "Entre no grupo do WhatsApp para receber o link do webinário de 17/12, às 20h." },
       { property: "og:title", content: "Falta só um passo!" },
       { property: "og:description", content: "Entre no grupo do WhatsApp para receber o link do webinário." },
       { property: "og:type", content: "website" },
@@ -34,7 +34,7 @@ function Obrigado() {
           </Reveal>
           <Reveal delay={100}><h1 className="text-4xl font-semibold text-forest md:text-6xl">Falta só um passo!</h1></Reveal>
           <Reveal delay={200}>
-            <p className="mt-6 text-lg leading-relaxed text-ink/70 md:text-xl">Entre no grupo do WhatsApp para receber o link do webinário de 10/12, às 20h.</p>
+            <p className="mt-6 text-lg leading-relaxed text-ink/70 md:text-xl">Entre no grupo do WhatsApp para receber o link do webinário de 17/12, às 20h.</p>
           </Reveal>
           <Reveal delay={300}>
             <a href={WHATSAPP_GROUP_URL} target="_blank" rel="noopener noreferrer" className="btn-gold mt-10">
