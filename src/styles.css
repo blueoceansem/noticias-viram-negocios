@@ -182,6 +182,14 @@
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-sans); }
 
+.hero-portrait {
+  height: 440px;
+  mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
+}
+@media (min-width: 768px) {
+  .hero-portrait { height: 520px; }
+}
+
 .btn-gold {
   display: inline-flex; align-items: center; gap: 0.6rem;
   border-radius: 9999px; padding: 1.1rem 2rem; font-weight: 600;
