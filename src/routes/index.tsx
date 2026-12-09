@@ -1,5 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { submitSignup } from "@/lib/signup.functions";
+import { trackSignupLead } from "@/lib/meta-pixel";
 import { Newspaper, CalendarClock, Smartphone, Hourglass, CheckCircle2, ArrowRight, Radio, CalendarDays, Clock } from "lucide-react";
 import { Header, Footer, Rings, GiantD, Eyebrow } from "@/components/Brand";
 import { Reveal } from "@/components/Reveal";
@@ -20,7 +23,6 @@ export const Route = createFileRoute("/")({
 });
 
 const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/E4sGXYkuhrcKApj3PsR4jq?s=hd&p=i&iam=2";
-const SIGNUP_WEBHOOK_URL = import.meta.env["VITE_SIGNUP_WEBHOOK_URL"];
 
 const CTA = "Quero minha vaga gratuita";
 
@@ -158,6 +160,7 @@ function maskPhone(v: string) {
 
 function SignupForm() {
   const navigate = useNavigate();
+  const sendSignup = useServerFn(submitSignup);
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -169,20 +172,26 @@ function SignupForm() {
     const bancario = fields.get("bancario");
     if (bancario !== "Sim" && bancario !== "Não") return;
 
-    if (!SIGNUP_WEBHOOK_URL) {
-      setError("As inscrições estão temporariamente indisponíveis. Tente novamente mais tarde.");
-      return;
-    }
-
     setError("");
     setLoading(true);
     try {
-      const response = await fetch(SIGNUP_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome: fields.get("nome"), whatsapp: fields.get("whatsapp"), bancario }),
+      const params = new URLSearchParams(window.location.search);
+      await sendSignup({
+        data: {
+          nome: String(fields.get("nome") ?? ""),
+          whatsapp: String(fields.get("whatsapp") ?? ""),
+          bancario,
+          utm_source: (params.get("utm_source") ?? "").slice(0, 512),
+          utm_medium: (params.get("utm_medium") ?? "").slice(0, 512),
+          utm_campaign: (params.get("utm_campaign") ?? "").slice(0, 512),
+          utm_content: (params.get("utm_content") ?? "").slice(0, 512),
+        },
       });
-      if (!response.ok) throw new Error("Falha no envio");
+      try {
+        trackSignupLead();
+      } catch {
+        // A tracking error must not interrupt a confirmed signup.
+      }
       if (bancario === "Sim") {
         window.location.assign(WHATSAPP_GROUP_URL);
       } else {
