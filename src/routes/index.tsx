@@ -46,15 +46,14 @@ function Index() {
       <section className="relative overflow-hidden bg-cream">
         <Rings className="-right-60 -top-60 h-[760px] w-[760px] text-forest" />
         <GiantD className="-bottom-24 right-4 text-forest/[0.05] hidden md:block" />
-        <div className="relative mx-auto grid max-w-6xl gap-8 px-5 py-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:py-16">
-          <div>
+        <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-20 md:pb-32 md:pt-28">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/70 px-4 py-2 text-xs font-semibold text-forest shadow-sm sm:text-sm">
               <span className="live-dot" /> Webinário gratuito e ao vivo · 17 de dezembro · 20h
             </span>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-8 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-forest sm:text-5xl">
+            <h1 className="mt-8 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-forest sm:text-6xl md:text-7xl">
               Bancário, dezembro é <span className="font-light italic text-gold-dark">a meta mais pesada do ano.</span>
             </h1>
           </Reveal>
@@ -64,7 +63,7 @@ function Index() {
             </p>
           </Reveal>
           <Reveal delay={480}>
-            <div className="mt-8 grid max-w-3xl grid-cols-1 border-t border-forest/15 sm:grid-cols-3">
+            <div className="mt-16 grid max-w-3xl grid-cols-1 border-t border-forest/15 sm:grid-cols-3">
               {[
                 { icon: CalendarDays, big: "17/12", small: "quinta-feira de dezembro" },
                 { icon: Clock, big: "20h", small: "horário de Brasília" },
@@ -78,10 +77,6 @@ function Index() {
               ))}
             </div>
           </Reveal>
-          </div>
-          <div id="inscricao" className="scroll-mt-24">
-            <SignupForm />
-          </div>
         </div>
       </section>
 
@@ -164,6 +159,20 @@ function Index() {
         </div>
       </section>
 
+      {/* INSCRIÇÃO — quebra escura */}
+      <section id="inscricao" className="relative scroll-mt-20 overflow-hidden bg-forest-deep py-24 md:py-32">
+        <Rings className="left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 text-gold" />
+        <div className="relative mx-auto max-w-xl px-5">
+          <Reveal>
+            <div className="text-center">
+              <div className="flex justify-center"><Eyebrow light>Inscrição</Eyebrow></div>
+              <h2 className="mt-5 text-3xl font-semibold text-white md:text-5xl">Garanta sua vaga gratuita</h2>
+            </div>
+          </Reveal>
+          <Reveal delay={150}><SignupForm /></Reveal>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
@@ -214,8 +223,7 @@ function SignupForm() {
     }
   };
   return (
-    <form onSubmit={onSubmit} className="mt-4 rounded-3xl border border-gold/20 bg-paper p-7 shadow-2xl md:p-10">
-      <h2 className="mb-5 text-2xl font-semibold text-forest">Garanta sua vaga gratuita</h2>
+    <form onSubmit={onSubmit} className="mt-10 rounded-3xl border border-gold/20 bg-paper p-7 shadow-2xl md:p-10">
       <div className="space-y-5">
         <label className="block">
           <span className="field-label">Nome</span>
