@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Newspaper, CalendarClock, Smartphone, Hourglass, CheckCircle2, ArrowRight, Radio, CalendarDays, Clock, ShieldCheck, Landmark, GraduationCap } from "lucide-react";
+import { Newspaper, CalendarClock, Smartphone, Hourglass, CheckCircle2, ArrowRight, Radio, CalendarDays, Clock } from "lucide-react";
 import { Header, Footer, Rings, GiantD, Eyebrow } from "@/components/Brand";
 import { Reveal } from "@/components/Reveal";
 
@@ -80,14 +80,6 @@ function Index() {
           </Reveal>
           </div>
           <div id="inscricao" className="scroll-mt-24">
-            <img
-              src="/evandro-webinario.jpeg"
-              width={1024}
-              height={1280}
-              fetchPriority="high"
-              alt="Evandro Fernandes, apresentador do webinário"
-              className="aspect-[16/9] w-full rounded-3xl object-cover object-[50%_33%]"
-            />
             <SignupForm />
           </div>
         </div>
@@ -150,20 +142,15 @@ function Index() {
         <Rings className="-right-64 -bottom-64 h-[640px] w-[640px] text-forest" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 md:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
-            <div className="presenter-card">
-              <GiantD className="-bottom-16 -right-6 text-gold/[0.12] !text-[22rem]" />
-              <div className="relative">
-                <div className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-light">Apresentador</div>
-                <div className="mt-4 text-4xl font-semibold text-white">Evandro<br />Fernandes</div>
-                <div className="mt-8 space-y-4">
-                  {[{ icon: Landmark, t: "5 anos dentro de banco" }, { icon: GraduationCap, t: "CFP®" }, { icon: ShieldCheck, t: "Consultor CVM" }].map((b, i) => (
-                    <div key={b.t} className="flex items-center gap-3 text-white/85">
-                      <b.icon className="icon-float h-5 w-5 text-gold" style={{ animationDelay: `${i * 500}ms` }} /> {b.t}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <img
+              src="/evandro-webinario.jpeg"
+              width={1024}
+              height={1280}
+              loading="lazy"
+              decoding="async"
+              alt="Evandro Fernandes, apresentador do webinário"
+              className="aspect-[4/5] w-full max-w-sm rounded-3xl object-cover"
+            />
           </Reveal>
           <div>
             <Reveal><Eyebrow>Quem apresenta</Eyebrow></Reveal>
