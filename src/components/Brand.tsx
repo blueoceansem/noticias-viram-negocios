@@ -15,9 +15,6 @@ export function Header() {
         <Link to="/" aria-label="Doutor do Seu Dinheiro">
           <Wordmark className="text-lg sm:text-xl" />
         </Link>
-        <a href="/#inscricao" className="btn-gold hidden sm:inline-flex !px-6 !py-3 text-sm">
-          Quero minha vaga gratuita
-        </a>
       </div>
     </header>
   );
