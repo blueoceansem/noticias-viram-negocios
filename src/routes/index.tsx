@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Newspaper, CalendarClock, Smartphone, Hourglass, CheckCircle2, ArrowRight, Radio, CalendarDays, Clock } from "lucide-react";
+import { Newspaper, CalendarClock, Smartphone, Hourglass, CheckCircle2, ArrowRight, Radio, CalendarDays, Clock, Landmark, GraduationCap, ShieldCheck } from "lucide-react";
 import { Header, Footer, Rings, GiantD, Eyebrow } from "@/components/Brand";
 import { Reveal } from "@/components/Reveal";
 
