@@ -213,14 +213,17 @@ function SignupForm() {
           <span className="field-label">WhatsApp</span>
           <input required name="whatsapp" inputMode="tel" minLength={14} value={phone} onChange={(e) => setPhone(maskPhone(e.target.value))} className="field" placeholder="(11) 99999-9999" />
         </label>
-        <label className="block">
-          <span className="field-label">Você é bancário?</span>
-          <select required name="bancario" defaultValue="" className="field">
-            <option value="" disabled>Selecione uma opção</option>
-            <option>Sim</option>
-            <option>Não</option>
-          </select>
-        </label>
+        <fieldset>
+          <legend className="field-label">Você é bancário?</legend>
+          <div className="grid grid-cols-2 gap-3">
+            {["Sim", "Não"].map((option) => (
+              <label key={option} className="field flex min-h-11 cursor-pointer items-center gap-2 has-[:checked]:border-gold">
+                <input required type="radio" name="bancario" value={option} className="size-4 shrink-0 accent-forest" />
+                <span>{option}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
       </div>
       <button type="submit" disabled={loading} className="btn-gold mt-8 w-full justify-center">{CTA} <ArrowRight className="h-5 w-5 icon-nudge" /></button>
       {error && <p role="alert" className="mt-4 text-center text-sm text-ink">{error}</p>}
