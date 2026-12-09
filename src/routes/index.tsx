@@ -6,7 +6,6 @@ import { trackSignupLead } from "@/lib/meta-pixel";
 import { Newspaper, CalendarClock, Smartphone, Hourglass, CheckCircle2, ArrowRight, Radio, CalendarDays, Clock } from "lucide-react";
 import { Header, Footer, Rings, GiantD, Eyebrow } from "@/components/Brand";
 import { Reveal } from "@/components/Reveal";
-import evandroPortrait from "@/assets/evandro-retrato.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -80,9 +79,9 @@ function Index() {
           <div className="hero-portrait relative mx-auto w-full max-w-sm self-end overflow-hidden md:self-center">
             <div aria-hidden className="absolute inset-x-8 bottom-0 h-3/4 rounded-t-full border border-gold/30 bg-forest/5" />
             <img
-              src={evandroPortrait.url}
-              width={1080}
-              height={1920}
+              src="/evandro-retrato.webp"
+              width={800}
+              height={1422}
               fetchPriority="high"
               alt="Evandro Fernandes, apresentador do webinário"
               className="relative h-full w-full object-contain object-top"
