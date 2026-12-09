@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const WHATSAPP_GROUP_URL = import.meta.env["VITE_WHATSAPP_GROUP_URL"];
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/E4sGXYkuhrcKApj3PsR4jq?s=hd&p=i&iam=2";
 const SIGNUP_WEBHOOK_URL = import.meta.env["VITE_SIGNUP_WEBHOOK_URL"];
 
 const CTA = "Quero minha vaga gratuita";
@@ -129,7 +129,7 @@ function Index() {
                 Notícia todo mundo tem. <span className="font-light italic text-gold-light">Você vai aprender a transformar em negócio.</span>
               </h2>
             </Reveal>
-            <Reveal delay={200}><a href="#inscricao" className="btn-gold mt-10">{CTA} <ArrowRight className="h-5 w-5 icon-nudge" /></a></Reveal>
+            <Reveal delay={200}><a href={WHATSAPP_GROUP_URL} className="btn-gold mt-10">{CTA} <ArrowRight className="h-5 w-5 icon-nudge" /></a></Reveal>
           </div>
           <ul className="space-y-4">
             {learn.map((l, i) => (
@@ -169,7 +169,7 @@ function SignupForm() {
     const bancario = fields.get("bancario");
     if (bancario !== "Sim" && bancario !== "Não") return;
 
-    if (!SIGNUP_WEBHOOK_URL || (bancario === "Sim" && !/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+\/?$/.test(WHATSAPP_GROUP_URL ?? ""))) {
+    if (!SIGNUP_WEBHOOK_URL) {
       setError("As inscrições estão temporariamente indisponíveis. Tente novamente mais tarde.");
       return;
     }
