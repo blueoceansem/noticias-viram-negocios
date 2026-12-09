@@ -18,8 +18,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const WHATSAPP_GROUP_URL = import.meta.env.VITE_WHATSAPP_GROUP_URL;
-const SIGNUP_WEBHOOK_URL = import.meta.env.VITE_SIGNUP_WEBHOOK_URL;
+const WHATSAPP_GROUP_URL = import.meta.env["VITE_WHATSAPP_GROUP_URL"];
+const SIGNUP_WEBHOOK_URL = import.meta.env["VITE_SIGNUP_WEBHOOK_URL"];
 
 const CTA = "Quero minha vaga gratuita";
 
