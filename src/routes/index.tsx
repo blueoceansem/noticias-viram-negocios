@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Newspaper, CalendarClock, Smartphone, Hourglass, CheckCircle2, ArrowRight, Radio, CalendarDays, Clock, Landmark, GraduationCap, ShieldCheck } from "lucide-react";
+import { Newspaper, CalendarClock, Smartphone, Hourglass, CheckCircle2, ArrowRight, Radio, CalendarDays, Clock } from "lucide-react";
 import { Header, Footer, Rings, GiantD, Eyebrow } from "@/components/Brand";
 import { Reveal } from "@/components/Reveal";
 import evandroPortrait from "@/assets/evandro-retrato.png.asset.json";
@@ -83,7 +83,7 @@ function Index() {
               height={1920}
               fetchPriority="high"
               alt="Evandro Fernandes, apresentador do webinário"
-              className="relative h-full w-full object-cover object-top md:object-center"
+              className="relative h-full w-full object-contain object-top"
             />
           </div>
           <div id="inscricao" className="mx-auto w-full max-w-lg scroll-mt-24 md:col-span-2 xl:col-span-1">
@@ -141,38 +141,6 @@ function Index() {
               </Reveal>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* QUEM APRESENTA */}
-      <section className="relative overflow-hidden bg-cream py-24 md:py-32">
-        <Rings className="-right-64 -bottom-64 h-[640px] w-[640px] text-forest" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 md:grid-cols-[0.9fr_1.1fr]">
-          <Reveal>
-            <div className="presenter-card">
-              <GiantD className="-bottom-16 -right-6 text-gold/[0.12] !text-[22rem]" />
-              <div className="relative">
-                <div className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-light">Apresentador</div>
-                <div className="mt-4 text-4xl font-semibold text-white">Evandro<br />Fernandes</div>
-                <div className="mt-8 space-y-4">
-                  {[{ icon: Landmark, t: "5 anos dentro de banco" }, { icon: GraduationCap, t: "CFP®" }, { icon: ShieldCheck, t: "Consultor CVM" }].map((b, i) => (
-                    <div key={b.t} className="flex items-center gap-3 text-white/85">
-                      <b.icon className="icon-float h-5 w-5 text-gold" style={{ animationDelay: `${i * 500}ms` }} /> {b.t}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Reveal>
-          <div>
-            <Reveal><Eyebrow>Quem apresenta</Eyebrow></Reveal>
-            <Reveal delay={100}><h2 className="mt-5 text-3xl font-semibold text-forest md:text-5xl">Com Evandro Fernandes</h2></Reveal>
-            <Reveal delay={200}>
-              <p className="mt-6 text-lg leading-relaxed text-ink/70 md:text-xl">
-                5 anos dentro de banco. CFP®, consultor CVM e mentor de bancários que querem bater meta usando as notícias da semana.
-              </p>
-            </Reveal>
-          </div>
         </div>
       </section>
 
