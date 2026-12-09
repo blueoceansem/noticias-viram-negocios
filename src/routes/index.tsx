@@ -83,7 +83,7 @@ function Index() {
               height={1920}
               fetchPriority="high"
               alt="Evandro Fernandes, apresentador do webinário"
-              className="relative h-full w-full object-cover object-center"
+              className="relative h-full w-full object-cover object-top md:object-center"
             />
           </div>
           <div id="inscricao" className="mx-auto w-full max-w-lg scroll-mt-24 md:col-span-2 xl:col-span-1">
