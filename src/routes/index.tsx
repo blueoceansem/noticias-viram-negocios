@@ -131,7 +131,7 @@ function Index() {
                 Notícia todo mundo tem. <span className="font-light italic text-gold-light">Você vai aprender a transformar em negócio.</span>
               </h2>
             </Reveal>
-            <Reveal delay={200}><a href={WHATSAPP_GROUP_URL} className="btn-gold mt-10">{CTA} <ArrowRight className="h-5 w-5 icon-nudge" /></a></Reveal>
+            <Reveal delay={200}><a href="#inscricao" className="btn-gold mt-10">{CTA} <ArrowRight className="h-5 w-5 icon-nudge" /></a></Reveal>
           </div>
           <ul className="space-y-4">
             {learn.map((l, i) => (
@@ -187,12 +187,12 @@ function SignupForm() {
           utm_content: (params.get("utm_content") ?? "").slice(0, 512),
         },
       });
-      try {
-        trackSignupLead();
-      } catch {
-        // A tracking error must not interrupt a confirmed signup.
-      }
       if (bancario === "Sim") {
+        try {
+          trackSignupLead();
+        } catch {
+          // A tracking error must not interrupt a confirmed signup.
+        }
         window.location.assign(WHATSAPP_GROUP_URL);
       } else {
         await navigate({ to: "/obrigado" });
