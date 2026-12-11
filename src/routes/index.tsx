@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitSignup } from "@/lib/signup.functions";
 import { trackSignupLead } from "@/lib/meta-pixel";
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/E4sGXYkuhrcKApj3PsR4jq?s=hd&p=i&iam=2";
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/E4sGXYkuhrcKApj3PsR4jq";
 
 const CTA = "Quero minha vaga gratuita";
 
@@ -163,6 +163,19 @@ function SignupForm() {
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showGroupStep, setShowGroupStep] = useState(false);
+  const groupButton = useRef<HTMLAnchorElement>(null);
+  const redirectTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    if (!showGroupStep) return;
+    groupButton.current?.focus();
+    redirectTimer.current = window.setTimeout(() => {
+      window.location.assign(WHATSAPP_GROUP_URL);
+    }, 3000);
+    return () => window.clearTimeout(redirectTimer.current);
+  }, [showGroupStep]);
+
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (loading) return;
@@ -192,7 +205,7 @@ function SignupForm() {
         } catch {
           // A tracking error must not interrupt a confirmed signup.
         }
-        window.location.assign(WHATSAPP_GROUP_URL);
+        setShowGroupStep(true);
       } else {
         await navigate({ to: "/obrigado" });
       }
@@ -201,6 +214,25 @@ function SignupForm() {
       setLoading(false);
     }
   };
+  if (showGroupStep) {
+    return (
+      <section aria-labelledby="group-step-title" className="rounded-3xl border border-gold/20 bg-paper p-7 text-center shadow-2xl md:p-8">
+        <h2 id="group-step-title" className="text-xl font-semibold text-forest">
+          ⚠️ Falta 1 passo: entre no grupo para garantir sua vaga.
+        </h2>
+        <p className="mt-3 text-ink">O link da aula só será enviado lá</p>
+        <a
+          ref={groupButton}
+          href={WHATSAPP_GROUP_URL}
+          onClick={() => window.clearTimeout(redirectTimer.current)}
+          className="mt-6 flex w-full items-center justify-center rounded-full bg-green-700 px-5 py-4 font-semibold text-white transition-colors hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-800"
+        >
+          Entrar no grupo agora
+        </a>
+      </section>
+    );
+  }
+
   return (
     <form onSubmit={onSubmit} className="rounded-3xl border border-gold/20 bg-paper p-7 shadow-2xl md:p-8">
       <div className="space-y-5">
